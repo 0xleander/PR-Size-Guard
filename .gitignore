@@ -1,0 +1,16 @@
+__pycache__/
+.env
+node_modules/
+.DS_Store
+.vscode/
+.coverage
+*.log
+.idea/
+# keep stray builds out
+.tmp/
+dist/
+claude/
+build/
+AGENTS.md
+CLAUDE.md
+.claude

@@ -1,0 +1,23 @@
+name: PR Size Guard
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show changed lines
+        run: |
+          echo "PR_SIZE_LIMIT=800" >> $GITHUB_ENV
+          python3 - <<'PY'
+from pr_size_guard import analyze_diff, format_report
+import subprocess
+diff = subprocess.check_output(["git","diff","origin/${{ github.base_ref }}...HEAD"], text=True)
+stats = analyze_diff(diff)
+print(format_report(stats, 800))
+if stats["changed"] > 800:
+    raise SystemExit(2)
+PY
+
