@@ -14,3 +14,7 @@ Planned pieces:
 - `scripts/` for local helpers (pre-push hook sample)
 - Basic tests to document expectations
 
+Usage
+
+- Local: `PR_SIZE_LIMIT=500 pr-size-guard` (compares `origin/main...HEAD`)
+- CI: workflow runs on PRs and fails if changed lines exceed the limit.
