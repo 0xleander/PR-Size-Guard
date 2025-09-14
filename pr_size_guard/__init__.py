@@ -21,4 +21,3 @@ def format_report(stats: dict, limit: int) -> str:
         f"Files: {stats['files']} | +{stats['added']} -{stats['removed']} | "
         f"Changed: {stats['changed']} | Limit: {limit} | {status}"
     )
-
